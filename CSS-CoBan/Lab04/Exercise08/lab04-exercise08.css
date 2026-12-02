@@ -1,0 +1,25 @@
+/* Quy tắc kế thừa từ thẻ gốc body */
+body {
+   font-weight: bold;
+   color: red;
+}
+
+/* [YÊU CẦU Ex 4.8 - Bước 2]: Quy tắc trên thẻ div và p ghi đè tính kế thừa của body */
+div {
+   font-weight: normal;
+   color: magenta;
+}
+
+p {
+   color: green;
+}
+
+/* [YÊU CẦU Ex 4.8 - Bước 3]: Độ ưu tiên Specificity: ID (#verylast) > Class (.last) > Element (p) */
+.last {
+   color: blue;
+}
+
+#verylast {
+   color: orange;
+   font-size: 16pt;
+}

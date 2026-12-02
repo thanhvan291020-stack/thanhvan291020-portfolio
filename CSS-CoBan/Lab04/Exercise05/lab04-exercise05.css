@@ -1,0 +1,19 @@
+h1, h2, h3 {
+   font-family: "Trebuchet MS", "Lucida Grande", Tahoma, sans-serif;
+}
+body {
+   font-family: Georgia, Cambria, "Times New Roman", serif;
+}
+
+/* [YÊU CẦU Ex 4.5]: Các bước kiểm chứng bộ chọn thuộc tính theo Lab04.pdf:
+   - Bước 2: [title]           -> chọn mọi phần tử có thuộc tính title
+   - Bước 3: [title="Calgary"] -> chọn phần tử có title khớp chính xác "Calgary"
+   - Bước 4: [title*="Calgary"]-> chọn phần tử có title chứa chuỗi "Calgary"
+   - Bước 5 (kết quả cuối): [title^="Calgary"] -> chọn phần tử có title bắt đầu bằng "Calgary"
+*/
+[title^="Calgary"] {
+   cursor: help;
+   text-decoration: none;
+   padding-bottom: 3px;
+   border-bottom: 2px dotted blue;
+}

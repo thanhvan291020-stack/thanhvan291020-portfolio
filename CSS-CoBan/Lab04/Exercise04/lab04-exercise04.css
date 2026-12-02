@@ -1,0 +1,28 @@
+header, footer {
+   color: white;
+   background-color: #213643;
+}
+nav {
+   background-color: #728B96;
+}
+article {
+   border: solid 1pt #ED8030;
+}
+h1, h2, h3 {
+   font-family: "Trebuchet MS", "Lucida Grande", Tahoma, sans-serif;
+}
+body {
+   font-family: Georgia, Cambria, "Times New Roman", serif;
+}
+
+/* [YÊU CẦU Ex 4.4 - Bước 3 & 4]: ID Selector kết hợp tên thẻ (h3#reviews) tăng độ cụ thể */
+h3#reviews {
+   border-bottom: solid 3pt #213643;
+   color: #ed8030;
+}
+
+/* [YÊU CẦU Ex 4.4 - Bước 6]: Class Selector (.first) áp dụng cho nhiều đoạn đánh giá */
+.first {
+   color: #728B96;
+   font-style: italic;
+}

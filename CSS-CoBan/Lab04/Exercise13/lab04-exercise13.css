@@ -1,0 +1,45 @@
+header, footer, nav, article, section, figure, figcaption, h1, h2, h3, ul, li, body, div, p, img {
+   margin: 0;
+   padding: 0;
+   font-size: 100%;
+   vertical-align: baseline;
+   border: 0;
+}
+
+h1, h2, h3 {
+   font-family: Georgia, Cambria, "Times New Roman", cursive;
+}
+
+/* [YÊU CẦU Ex 4.13 - Bước 5 & 6]: Chữ in hoa, giãn chữ 10px và đổ bóng chữ */
+h1 {
+   font-size: 250%;
+   text-transform: uppercase;
+   letter-spacing: 10px;
+   text-shadow: 3px 3px 3px rgba(0, 0, 0, 0.3);
+}
+
+body {
+   font-family: Helvetica, Arial, sans-serif;
+}
+
+div {
+   margin: 2em;
+   padding: 1em;
+   background-color: #FDFCDC;
+}
+
+/* [YÊU CẦU Ex 4.13 - Bước 2]: Tạo khoảng cách dưới cho các đoạn văn */
+p {
+   margin-bottom: 0.5em;
+}
+
+/* [YÊU CẦU Ex 4.13 - Bước 3]: Căn lề phải cho đoạn đầu tiên */
+p#first {
+   text-align: right;
+}
+
+/* [YÊU CẦU Ex 4.13 - Bước 4]: Thụt đầu dòng 2em và giãn dòng 1.5em cho đoạn thứ hai */
+p#second {
+   text-indent: 2em;
+   line-height: 1.5em;
+}
