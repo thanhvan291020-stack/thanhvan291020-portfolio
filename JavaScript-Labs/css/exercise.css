@@ -1,0 +1,9 @@
+nav.js-pager{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.65rem;margin:2rem 0 1.25rem;padding:1rem;border:1px solid #d5e1ef;border-radius:1rem;background:#f5f8fe}
+nav.js-pager a{display:inline-flex;align-items:center;justify-content:center;padding:.58rem .9rem;min-height:44px;background:#fff;border:1px solid #bfcfe6;border-radius:.65rem;color:#224783;text-decoration:none;font-weight:700}
+nav.js-pager a:hover{background:#e5efff;color:#183767}nav.js-pager a:focus-visible,a.figure-link:focus-visible{outline:3px solid #b05200;outline-offset:3px}
+figure.figure-panel[id]{margin:1rem 0;padding:clamp(.6rem,3vw,1.25rem);max-width:100%;background:#f5f8fe;border:1px solid #ccdbed;border-radius:1rem;scroll-margin-top:1rem}
+figure.figure-panel[id] img{display:block;width:auto;height:auto;max-width:100%;max-height:none;margin:0 auto;border-radius:.5rem}
+figure.figure-panel[id] img+img{margin-top:1rem}
+figure.figure-panel[id] figcaption{display:flex;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;padding:.8rem 0 0;color:#324665}
+@media(max-width:450px){nav.js-pager a{flex:1 1 43%}}
+.get-modes{display:flex;flex-wrap:wrap;gap:.7rem;margin:1rem 0}.get-modes>a{display:inline-flex;padding:.45rem .65rem;border:1px solid #bfcfe6;border-radius:.5rem;background:#fff;color:#224783;font-weight:650}
