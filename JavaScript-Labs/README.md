@@ -4,14 +4,17 @@ Bài thực hành JavaScript của học phần **Phát triển ứng dụng th�
 
 ## 1. Thông tin sinh viên
 
-| Thông tin | Nội dung |
-| --- | --- |
-| Họ và tên | Nguyễn Thị Thanh Vân |
-| Mã số sinh viên | 88243020313 |
-| Lớp học phần | 26C3INF50902701 |
-| GitHub cá nhân | [thanhvan291020-stack](https://github.com/thanhvan291020-stack) |
-| Repository học phần | [thanhvan291020-portfolio](https://github.com/thanhvan291020-stack/thanhvan291020-portfolio) |
-| Bài thực hành trước | [Lab 04 – CSS cơ bản](https://thanhvan291020-stack.github.io/thanhvan291020-portfolio/CSS-CoBan/) |
+- **Họ và tên:** Nguyễn Thị Thanh Vân
+- **Mã số sinh viên (MSSV):** 88243020313
+- **Lớp học phần:** 26C3INF50902701
+- **Học phần:** Phát triển ứng dụng Thương mại điện tử (Chương 4: JavaScript) – UEH
+- **Giảng viên hướng dẫn:** TS. Nguyễn Mạnh Tuấn
+- **GitHub Repository:** https://github.com/thanhvan291020-stack/thanhvan291020-portfolio
+- **Đường dẫn GitHub Pages (Trang chủ JavaScript-Labs):** https://thanhvan291020-stack.github.io/thanhvan291020-portfolio/JavaScript-Labs/
+- **Đường dẫn GitHub Pages (Danh mục Lab 08):** https://thanhvan291020-stack.github.io/thanhvan291020-portfolio/JavaScript-Labs/Lab08/
+- **Đường dẫn GitHub Pages (Danh mục Lab 09):** https://thanhvan291020-stack.github.io/thanhvan291020-portfolio/JavaScript-Labs/Lab09/
+- **Đường dẫn GitHub Pages (Danh mục Lab 10):** https://thanhvan291020-stack.github.io/thanhvan291020-portfolio/JavaScript-Labs/Lab10/
+- **Đường dẫn Bài thực hành trước đó (CSS cơ bản – Lab 04):** https://thanhvan291020-stack.github.io/thanhvan291020-portfolio/CSS-CoBan/
 
 ## 2. Mục tiêu
 
