@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173e34">
+  <title>Exercise 9.4 · Xử lý sự kiện cơ bản (Simple Event Handling)</title>
+  <link rel="stylesheet" href="../css/lab09.css">
+  <style>
+:root {
+  color-scheme: light;
+  --ink: #172e28;
+  --green: #1b4a3d;
+  --muted: #4c6058;
+  --line: #ced8cf;
+  --paper: #f7f8f3;
+  --white: #ffffff;
+  --page-width: 58rem;
+}
+
+* { box-sizing: border-box; }
+html { font-size: 16px; scroll-padding-top: 1.25rem; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.65 "Inter", "Segoe UI", Arial, sans-serif;
+  font-kerning: normal;
+  text-align: start;
+  word-spacing: normal;
+  letter-spacing: normal;
+  word-break: normal;
+  hyphens: none;
+}
+h1, h2, h3, p, dl, dd { margin: 0; }
+h1, h2, h3, strong, dt { font-weight: 700; }
+a { color: var(--green); text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 3px solid #a34716;
+  outline-offset: 4px;
+}
+[hidden], .hidden { display: none !important; }
+.wrap { width: min(var(--page-width), calc(100% - 2.5rem)); margin-inline: auto; }
+.masthead { background: #173e34; color: white; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.25rem; }
+.author { display: inline-flex; align-items: center; gap: .7rem; font-size: .93rem; font-weight: 650; }
+.monogram {
+  display: grid; place-items: center; width: 2.15rem; height: 2.15rem; flex: 0 0 auto;
+  background: #dbe7bb; color: var(--ink); border-radius: .46rem; font-weight: 750;
+}
+.jump, .pager a {
+  display: inline-flex; justify-content: center; align-items: center; gap: .6rem;
+  min-height: 2.75rem; padding: .52rem 1rem; border-radius: .6rem;
+  font: inherit; font-size: .9rem; font-weight: 650; line-height: 1.35; text-decoration: none;
+}
+.jump { color: #20382c; background: #f9df98; }
+.jump:hover { background: #ffeaba; color: #20382c; text-decoration: none; }
+.jump:focus-visible { outline-color: white; }
+.arrow { font-size: 1.2em; line-height: 1; }
+main { padding-block: clamp(2rem, 4.8vw, 3.25rem) 2.5rem; }
+.identity { display: flex; align-items: center; gap: .65rem; margin-bottom: .55rem; color: var(--green); font-size: .84rem; font-weight: 650; }
+.identity::before { content: ""; width: 1.8rem; height: 2px; background: #668a77; }
+h1 { font-size: clamp(2rem, 5.5vw, 3.45rem); line-height: 1.23; font-weight: 750; color: var(--ink); }
+.intro { margin-top: .55rem; max-width: 68ch; color: var(--muted); }
+.section {
+  margin-top: 1.3rem; padding: clamp(1.15rem, 3.6vw, 2rem);
+  border: 1px solid var(--line); border-radius: 1rem; background: var(--white);
+}
+.section h2 { font-size: clamp(1.35rem, 3vw, 1.7rem); line-height: 1.4; color: var(--ink); }
+.section-intro { margin-top: .4rem; color: var(--muted); }
+.result { margin-top: 1.65rem; border-top: 4px solid var(--green); }
+
+/* Khung kết quả chạy đúng cấu trúc lab09-walkthrough04.html */
+.dom-preview {
+  margin-top: 1rem;
+  padding: 1.25rem;
+  border: 1px solid #cdd6cc;
+  border-radius: .6rem;
+  background: #fff;
+  color: #161616;
+}
+.dom-preview #main {
+  width: min(400px, 100%);
+  margin: .5rem auto;
+}
+.dom-preview #testButton {
+  cursor: pointer;
+  margin-bottom: .85rem;
+}
+.dom-preview #mainImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: .75rem;
+}
+.dom-preview #content p {
+  font-size: .95rem;
+  line-height: 1.55;
+  color: #333;
+}
+
+.hint { margin-top: .85rem; color: var(--muted); font-size: .91rem; }
+.steps { list-style: none; margin: .85rem 0 0; padding: 0; }
+.steps li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); align-items: start; gap: .85rem; padding: .85rem 0; }
+.steps li + li { border-top: 1px solid #e0e6dd; }
+.steps li:last-child { padding-bottom: 0; }
+.steps li > div { min-width: 0; }
+.step-number {
+  display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: .55rem;
+  background: #edf2e6; color: #315541; font-size: .87rem; font-weight: 700;
+}
+.steps h3, .note dt { font-size: 1rem; line-height: 1.55; color: var(--ink); }
+.steps p { margin-top: .2rem; color: var(--muted); }
+.figure-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.15rem; margin-top: .65rem; }
+.figure-link {
+  display: inline-flex; gap: .65rem; align-items: center; min-height: 2.75rem;
+  font-weight: 650; text-decoration: underline; text-underline-offset: .22em;
+}
+.figure-link span { font-size: 1.1em; }
+.figure-panel {
+  margin: .55rem 0 .55rem; padding: clamp(.55rem, 2vw, .9rem);
+  border: 1px solid var(--line); border-radius: .65rem; background: #f5f7f1;
+  scroll-margin-block: .75rem;
+}
+.figure-panel:not(:target) { display: none; }
+.figure-panel img {
+  display: block; width: 100%; max-width: 46.25rem; margin-inline: auto;
+  height: auto; background: white; border: 1px solid #bec8c2; border-radius: .35rem;
+}
+.figure-panel figcaption {
+  display: flex; align-items: baseline; justify-content: space-between; gap: .4rem 1rem;
+  flex-wrap: wrap; margin-top: .6rem; color: var(--muted); font-size: .86rem;
+}
+.figure-panel figcaption a { font-weight: 600; white-space: nowrap; }
+.source-sample {
+  margin: .65rem 0 .8rem; padding: .8rem 1rem; border-radius: .55rem;
+  background: #173e34; border: 0; white-space: pre; overflow-x: auto;
+  font: .89rem/1.65 Consolas, "Liberation Mono", monospace;
+}
+.source-sample code { font: inherit; color: #f4f7ee; background: transparent; padding: 0; }
+code { color: #584326; background: #f5f2eb; padding: .1em .35em; border-radius: .25rem; font: .94em Consolas, "Liberation Mono", monospace; }
+.note { background: #fbf1d9; border-color: #deca99; border-inline-start: .32rem solid #a87726; }
+.note h2 { color: #573e1b; }
+.note dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: .95rem; }
+.note dl > div { padding-inline-end: 1.4rem; }
+.note dl > div + div { padding-inline: 1.4rem 0; border-inline-start: 1px solid #dbca9f; }
+.note dt { color: #583f1c; }
+.note dd { margin-top: .28rem; color: #554b38; }
+.pager {
+  display: flex; justify-content: space-between; align-items: center; gap: .55rem;
+  border-top: 1px solid var(--line); margin-top: 1.65rem; padding-top: 1.25rem;
+}
+.pager a { border: 1px solid #acbfb1; color: var(--green); background: var(--white); }
+.pager [rel="next"] { margin-inline-start: auto; border-color: var(--green); background: var(--green); color: white; }
+.pager a:hover { background: #e7efe4; color: var(--green); text-decoration: none; }
+.pager [rel="next"]:hover { background: #103a2f; color: white; }
+@media (max-width: 37rem) {
+  .note dl { grid-template-columns: 1fr; }
+  .note dl > div { padding: 0; }
+  .note dl > div + div { border-inline-start: 0; border-top: 1px solid #dbca9f; padding: .85rem 0 0; margin-top: .85rem; }
+}
+@media (max-width: 30rem) {
+  .source-sample { padding: .6rem; font-size: .76rem; }
+}
+@media (max-width: 27rem) {
+  .wrap { width: calc(100% - 1.75rem); }
+  .bar { gap: .4rem; }
+  .author { gap: .45rem; font-size: .82rem; }
+  .jump, .pager a { padding-inline: .65rem; font-size: .81rem; }
+  .section { border-radius: .85rem; }
+  .steps li { grid-template-columns: 1.7rem minmax(0, 1fr); gap: .6rem; }
+  .step-number { width: 1.7rem; height: 1.7rem; }
+}
+  </style>
+<link rel="stylesheet" href="../../css/exercise.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap bar">
+      <div class="author"><span class="monogram" aria-hidden="true">JS</span> Nguyễn Thị Thanh Vân</div>
+      <a class="jump" href="#cach-thu">Cách thực hiện <span class="arrow" aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="intro-block">
+      <p class="identity">Lab 09 / Exercise 9.4</p>
+      <h1>Xử lý sự kiện cơ bản (Simple Event Handling)</h1>
+      <p class="intro">Gắn bộ lắng nghe sự kiện bằng <code>addEventListener()</code> cho các sự kiện chuột (<code>click</code>, <code>mouseover</code>, <code>mouseout</code>), kết hợp chuyển cảnh CSS3 (<code>makeItGray</code>, <code>makeItNormal</code>, <code>makeItDisappear</code>) và hàm trễ <code>setTimeout()</code> để tạo hiệu ứng ẩn/hiện mượt mà.</p>
+    </div>
+
+    <section class="section result" aria-labelledby="ket-qua">
+      <h2 id="ket-qua">Kết quả</h2>
+      <p class="section-intro">Nhấn nút <strong>Hide / Show</strong> bên dưới để quan sát hiệu ứng làm mờ dần (<code>makeItDisappear</code>) trong 1 giây trước khi ẩn khối <code>#content</code>, hoặc di chuột qua bức ảnh để xem hiệu ứng chuyển sang thang độ xám (<code>makeItGray</code>).</p>
+
+      <div class="dom-preview" lang="en">
+        <div id="main">
+          <button id="testButton">Hide</button>
+          <div id="content">
+            <img src="../images/8711645510.jpg" id="mainImage" alt="Sample scene" />
+            <p>Using JavaScript and CSS3 transitions together can provide simple animation effects without needing a big library like jQuery.</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="hint">Tệp <code>js/lab09-walkthrough04.js</code> chạy trực tiếp trên khung tương tác phía trên: hãy thử rê chuột vào ảnh (<code>mouseover</code> / <code>mouseout</code>) và bấm nút <strong>Hide</strong> / <strong>Show</strong>.</p>
+    </section>
+
+    <section class="section guide" aria-labelledby="cach-thu">
+      <h2 id="cach-thu" tabindex="-1">Hướng dẫn cách thực hiện</h2>
+      <ol class="steps" role="list">
+        <li>
+          <span class="step-number" aria-hidden="true">1</span>
+          <div>
+            <h3 id="buoc-1" tabindex="-1">Bước 1 – 2: Gắn sự kiện <code>click</code> đầu tiên cho nút <code>#testButton</code></h3>
+            <p>Mở <code>js/lab09-walkthrough04.js</code>, định nghĩa hàm xử lý <code>simpleHandler(event)</code> và gắn vào nút <code>#testButton</code> thông qua <code>addEventListener("click", simpleHandler)</code>:</p>
+            <pre class="source-sample" tabindex="0" aria-label="Gắn sự kiện click ban đầu"><code>/* code goes here */
+function simpleHandler(event) {
+    alert("button was clicked");
+}
+
+var btn = document.getElementById("testButton");
+btn.addEventListener("click", simpleHandler);</code></pre>
+          </div>
+        </li>
+        <li>
+          <span class="step-number" aria-hidden="true">2</span>
+          <div>
+            <h3 id="buoc-2" tabindex="-1">Bước 3 – 4: Đổi lớp CSS của ảnh khi di chuột vào (<code>mouseover</code>) và rời chuột ra (<code>mouseout</code>)</h3>
+            <p>Dùng hàm ẩn danh (anonymous function) gắn cho hai sự kiện chuột trên <code>#mainImage</code> để chuyển lớp CSS giữa <code>makeItGray</code> và <code>makeItNormal</code>:</p>
+            <pre class="source-sample" tabindex="0" aria-label="Sự kiện mouseover và mouseout trên ảnh"><code>var img = document.getElementById("mainImage");
+/* changes the style of the image when it is moused over */
+img.addEventListener("mouseover", function (event) {
+    img.className = "makeItGray";
+});
+
+/* remove the styling when mouse leaves image */
+img.addEventListener("mouseout", function (event) {
+    img.className = "makeItNormal";
+});</code></pre>
+          </div>
+        </li>
+        <li>
+          <span class="step-number" aria-hidden="true">3</span>
+          <div>
+            <h3 id="buoc-3" tabindex="-1">Bước 5 – 6: Kết hợp chuyển cảnh CSS3 và <code>setTimeout()</code> để ẩn/hiện mượt mà</h3>
+            <p>Cập nhật hàm <code>simpleHandler(event)</code> để khi nhấn <strong>Hide</strong>, khối <code>#content</code> áp dụng lớp <code>makeItDisappear</code> và đợi <code>1000ms</code> mới đặt <code>display = "none"</code>; ngược lại khi nhấn <strong>Show</strong>, hiển thị khối <code>#content</code> trước rồi sau <code>500ms</code> trả lại lớp <code>makeItNormal</code>:</p>
+            <pre class="source-sample" tabindex="0" aria-label="Hàm simpleHandler hoàn chỉnh ở bước 6"><code>function simpleHandler(event) {
+    var content = document.getElementById("content");
+    if (btn.innerHTML == "Hide") {
+        btn.innerHTML = "Show";
+        content.className = "makeItDisappear";
+        // change the display mode after a 1000 millisecond delay
+        setTimeout(function(){
+            content.style.display = "none";
+        },1000);                
+    }
+    else {
+        btn.innerHTML = "Hide";   
+        content.style.display = "block"; 
+        // change the class after a 500 millisecond delay         
+        setTimeout(function(){
+            content.className = "makeItNormal";
+        },500); 
+    }    
+}</code></pre>
+            </figure>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section note" aria-labelledby="ghi-chep">
+      <h2 id="ghi-chep">Ghi chép thực hành</h2>
+      <dl>
+        <div>
+          <dt><code>addEventListener()</code> với hàm đặt tên và hàm ẩn danh</dt>
+          <dd>Truyền tên hàm không có dấu ngoặc đơn (<code>btn.addEventListener("click", simpleHandler)</code>) để trình duyệt chỉ gọi hàm khi sự kiện xảy ra, hoặc viết trực tiếp hàm ẩn danh <code>function (event) { ... }</code> cho các thao tác ngắn như <code>mouseover</code>/<code>mouseout</code>.</dd>
+        </div>
+        <div>
+          <dt>Phối hợp <code>setTimeout()</code> với CSS3 <code>transition</code></dt>
+          <dd>Nếu đặt ngay <code>style.display = "none"</code> cùng lúc đổi lớp CSS, trình duyệt sẽ ẩn phần tử tức thì và bỏ qua hiệu ứng mờ dần; dùng <code>setTimeout(..., 1000)</code> giúp giữ phần tử hiển thị đủ thời gian chạy hiệu ứng trước khi ẩn khỏi bố cục.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <nav class="pager js-pager" aria-label="Chuyển bài thực hành"><a rel="prev" href="../Exercise03/Exercise%209.3.html">← Exercise 9.3</a><a href="../index.html">Danh mục Lab</a><a href="../../index.html#danh-muc">Trang chủ</a><a rel="next" href="../Exercise05/Exercise%209.5.html">Exercise 9.5 →</a></nav>
+  </main>
+
+  <script type="text/javascript" language="javascript" src="js/lab09-walkthrough04.js"></script>
+</body>
+</html>
