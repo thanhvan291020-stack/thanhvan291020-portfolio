@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8"/>  
+    <title>Lab 9</title>
+    <link rel="stylesheet" href="../../css/font-awesome.min.css">
+    <link rel="stylesheet" href="../css/lab09.css">
+    <script type="text/javascript" language="javascript" src="js/lab09-walkthrough08.js"></script>
+    <style>
+        body.reg {
+            background-color: #333333;
+            font-family: "Open Sans", "Segoe UI", Arial, sans-serif;
+        }
+        .testbox {
+            margin: 30px auto 15px;
+            width: 343px;
+            padding-bottom: 25px;
+            border-radius: 8px;
+            background-color: #ebebeb;
+            box-shadow: 1px 2px 5px rgba(0, 0, 0, .31);
+            border: solid 1px #cbc9c9;
+        }
+        .testbox h1 {
+            font-size: 32px;
+            font-weight: 300;
+            color: #4c4c4c;
+            text-align: center;
+            padding-top: 15px;
+            margin-bottom: 10px;
+        }
+        .testbox hr {
+            color: #a9a9a9;
+            opacity: 0.3;
+            margin: 0 28px 15px;
+        }
+        .testbox form {
+            margin: 0 30px;
+        }
+        .testbox button.button {
+            display: block;
+            margin: 22px auto 0;
+            padding: 8px 24px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #ffffff;
+            border: none;
+            border-radius: 5px;
+            background-color: #3a9ad9;
+            box-shadow: 0 3px rgba(42, 118, 168, .85);
+            cursor: pointer;
+        }
+        .testbox button.button:hover {
+            background-color: #2e88c3;
+        }
+        #errors {
+            margin: 15px auto;
+            width: 343px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            background-color: #ebebeb;
+            border: solid 1px #cbc9c9;
+            box-shadow: 1px 2px 5px rgba(0, 0, 0, .31);
+            color: #333333;
+            font-size: 14px;
+        }
+        .hidden { display: none; }
+        .visible { display: block; }
+    </style>
+</head>
+<body class="reg">
+
+<div class="testbox">
+  <h1>Registration</h1>
+
+  <form id="sampleForm" method="get" action="">
+      <hr>
+      <label id="icon" for="name"><i class="fa fa-user"></i></label>
+      <input type="text" name="name" id="name" placeholder="Name" />
+      <label id="icon" for="phone"><i class="fa fa-phone"></i></label>
+      <input type="text" name="phone" id="phone" placeholder="Phone" />
+      <label id="icon" for="email"><i class="fa fa-envelope"></i></label>
+      <input type="text" name="email" id="email" placeholder="Email" />
+      <label id="icon" for="pass"><i class="fa fa-key"></i></label>
+      <input type="password" name="pass" id="pass" placeholder="Password" />
+      <button type="submit" class="button"><i class="fa fa-reply"></i> Register</button>
+  </form>
+</div>
+
+<div id="errors" class="hidden">
+</div>
+
+</body>
+</html>
